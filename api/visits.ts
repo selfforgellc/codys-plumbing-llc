@@ -32,14 +32,17 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       const visits = supabaseAdmin().from("website_visits");
       const startOfMonth = new Date(startOfToday.getTime() - 29 * 86400000);
       res.setHeader("Cache-Control", "private, no-store");
-      const [today, week, month, allTime] = await Promise.all([
+      const [today, week, month, allTime, callTaps] = await Promise.all([
         visits.select("id", { count: "exact", head: true }).gte("visited_at", startOfToday.toISOString()),
         visits.select("id", { count: "exact", head: true }).gte("visited_at", startOfWeek.toISOString()),
         visits.select("id", { count: "exact", head: true }).gte("visited_at", startOfMonth.toISOString()),
         visits.select("id", { count: "exact", head: true }),
+        supabaseAdmin().from("conversion_events").select("id", { count: "exact", head: true })
+          .eq("event_type", "phone_click").gte("created_at", startOfMonth.toISOString())
+          .then(({ count, error }) => error ? null : count, () => null),
       ]);
       if (today.error || week.error || month.error || allTime.error) throw today.error ?? week.error ?? month.error ?? allTime.error;
-      return json(res, 200, { today: today.count, week: week.count, month: month.count, allTime: allTime.count });
+      return json(res, 200, { today: today.count, week: week.count, month: month.count, allTime: allTime.count, callTapsLast30Days: callTaps });
     }
 
     res.setHeader("Allow", "GET, POST");

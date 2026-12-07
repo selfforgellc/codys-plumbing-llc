@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 export default function WebsiteVisits() {
-  const [stats, setStats] = useState<{ today: number; week: number; month: number; allTime: number }>();
+  const [stats, setStats] = useState<{ today: number; week: number; month: number; allTime: number; callTapsLast30Days?: number | null }>();
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -39,12 +39,25 @@ export default function WebsiteVisits() {
       {failed ? (
         <p className="mt-2 text-sm text-slate-400">Visit totals are temporarily unavailable.</p>
       ) : stats ? (
-        <dl className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <div><dt className="text-sm text-slate-400">Today</dt><dd className="text-2xl font-black">{stats.today}</dd></div>
-          <div><dt className="text-sm text-slate-400">Last 7 days</dt><dd className="text-2xl font-black">{stats.week}</dd></div>
-          <div><dt className="text-sm text-slate-400">Last 30 days</dt><dd className="text-2xl font-black">{stats.month}</dd></div>
-          <div><dt className="text-sm text-slate-400">All-time</dt><dd className="text-2xl font-black">{stats.allTime}</dd></div>
-        </dl>
+        <>
+          <dl className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div><dt className="text-sm text-slate-400">Today</dt><dd className="text-2xl font-black">{stats.today}</dd></div>
+            <div><dt className="text-sm text-slate-400">Last 7 days</dt><dd className="text-2xl font-black">{stats.week}</dd></div>
+            <div><dt className="text-sm text-slate-400">Last 30 days</dt><dd className="text-2xl font-black">{stats.month}</dd></div>
+            <div><dt className="text-sm text-slate-400">All-time</dt><dd className="text-2xl font-black">{stats.allTime}</dd></div>
+          </dl>
+          <div className="mt-4 border-t border-slate-800 pt-3">
+            <dl>
+              <div>
+                <dt className="text-sm text-slate-400">Call taps · Last 30 days</dt>
+                <dd className={typeof stats.callTapsLast30Days === "number" ? "text-2xl font-black" : "text-sm text-slate-400"}>
+                  {stats.callTapsLast30Days ?? "Temporarily unavailable"}
+                </dd>
+              </div>
+            </dl>
+            <p className="mt-1 text-xs text-slate-400">Counts taps, not completed calls. Older totals may miss taps from service pages.</p>
+          </div>
+        </>
       ) : (
         <p className="mt-2 text-sm text-slate-400">Loading visit totals…</p>
       )}
