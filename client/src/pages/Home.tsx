@@ -15,6 +15,8 @@ export default function Home() {
     if (selected) {
       setService(selected.title);
       openBooking();
+    } else if (new URLSearchParams(window.location.search).get("book") === "1") {
+      openBooking();
     }
   }, []);
 
