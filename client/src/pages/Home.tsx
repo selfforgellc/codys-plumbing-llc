@@ -53,7 +53,7 @@ export default function Home() {
                   Emergency Service Available · ROC #{COMPANY.rocPrimary}
                 </div>
                 <h1 className="mt-4 text-[clamp(1.9rem,8.5vw,2.5rem)] font-black leading-[1.12] font-heading sm:text-5xl md:text-7xl">
-                  Plumbing done right.<br />
+                  Your local Kingman plumber.<br />
                   <span className="text-cyan-400">When you need it.</span>
                 </h1>
                 <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-300 md:text-lg">
@@ -64,11 +64,11 @@ export default function Home() {
                     <Phone className="mr-2 inline h-4 w-4 fill-current" />Call {COMPANY.phone}
                   </a>
                   <button onClick={() => openBooking()} className="rounded-xl bg-cyan-500 px-5 py-3 font-black text-slate-950 md:py-3.5 hover:bg-cyan-400">
-                    <Wrench className="mr-2 inline h-4 w-4" />Schedule Service <ArrowRight className="ml-1 inline h-4 w-4" />
+                    <Wrench className="mr-2 inline h-4 w-4" />Request Service <ArrowRight className="ml-1 inline h-4 w-4" />
                   </button>
                 </div>
-                <a href="https://search.google.com/local/writereview?placeid=ChIJ5d0Ue7fahigR6l0OjCTSXi8" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-amber-400/60 bg-amber-400/10 px-5 py-3 text-sm font-bold text-amber-300 transition-colors hover:bg-amber-400 hover:text-slate-950 sm:w-auto">
-                  <Star className="h-5 w-5 fill-current" aria-hidden="true" /> Leave a Google Review <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <a href="https://www.google.com/maps/search/?api=1&query=Cody%27s%20Plumbing%20LLC%20Kingman%20AZ&query_place_id=ChIJ5d0Ue7fahigR6l0OjCTSXi8" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-amber-400/60 bg-amber-400/10 px-5 py-3 text-sm font-bold text-amber-300 transition-colors hover:bg-amber-400 hover:text-slate-950 sm:w-auto">
+                  <Star className="h-5 w-5 fill-current" aria-hidden="true" /> 5-star Google rating · 7 reviews <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <div className="mt-5 flex flex-wrap gap-3 text-xs font-bold text-slate-300 md:mt-7 md:gap-4">
                   <span><Clock className="mr-1 inline h-4 w-4 text-cyan-400" />After-Hours Emergencies</span>
