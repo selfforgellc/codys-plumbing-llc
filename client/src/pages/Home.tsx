@@ -206,7 +206,8 @@ export default function Home() {
       </main>
 
       <footer className="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
-        © {new Date().getFullYear()} Cody's Plumbing, LLC · {COMPANY.address} · AZ ROC #{COMPANY.rocPrimary}
+        <p className="font-medium text-slate-400">© {new Date().getFullYear()} {COMPANY.name}. All rights reserved.</p>
+        <p className="mt-1">{COMPANY.address} · AZ ROC #{COMPANY.rocPrimary}</p>
         <a href="https://search.google.com/local/writereview?placeid=ChIJ5d0Ue7fahigR6l0OjCTSXi8" target="_blank" rel="noopener noreferrer" className="mx-auto mt-2 block w-fit rounded px-2 py-1 font-semibold text-cyan-300 hover:underline">Leave a Google Review</a>
         <a href={COMPANY.facebookUrl} target="_blank" rel="noopener noreferrer" className="mx-auto mt-2 block w-fit rounded px-2 py-1 font-semibold text-cyan-300 hover:underline">Find us on Facebook</a>
         <a href="#reviews" className="mx-auto mt-2 block w-fit rounded px-2 py-1 font-semibold text-cyan-300 hover:underline">Customer reviews</a>
