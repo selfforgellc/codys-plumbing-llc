@@ -6,6 +6,27 @@ import BookingModal from "@/components/BookingModal";
 import { COMPANY, SERVICES } from "@/const";
 import { Phone, Wrench, ShieldCheck, Clock, ArrowRight, CheckCircle2, Star } from "lucide-react";
 
+const facebookRecommendations = [
+  {
+    "date": "Jan. 2, 2019",
+    "topic": "Frozen pipe repair",
+    "summary": "A customer described prompt help with a burst pipe, a quick repair and clear explanations about preventing future freezing.",
+    "href": "https://www.facebook.com/michael.juarez.1694/posts/pfbid02mn9KkZUWh9WLJhqpRc6CQNidrsfKuJGivAoNKa2BsCEXFDzH6XPmp53tw4eSoUB5l"
+  },
+  {
+    "date": "Jan. 10, 2018",
+    "topic": "Repeat plumbing service",
+    "summary": "A returning customer described efficient, reasonably priced shower, toilet and sink repairs, and later praised water heater service in October 2019.",
+    "href": "https://www.facebook.com/susan.lightwinechristner/posts/pfbid0dTmHNbi9WuZGaRY1giYTGEai8HiihwyhFGwc9P4KuXm8bNQhVgu86pyqqkMxYp25l"
+  },
+  {
+    "date": "Mar. 2, 2017",
+    "topic": "Water system installation",
+    "summary": "A customer described friendly assistance choosing and financing a home water system and recommended Cody’s service.",
+    "href": "https://www.facebook.com/rickferg/posts/pfbid0s3VmYScXr3o8g6xv2KKof6EeFVi6iMRQDfJDKpN4AJuYswQtiJzxZYSEVfvZ9Akpl"
+  }
+];
+
 export default function Home() {
   const [bookingOpen, setBookingOpen] = useState(false);
   const [service, setService] = useState("General Plumbing Service");
@@ -69,7 +90,7 @@ export default function Home() {
                     <Wrench className="mr-2 inline h-4 w-4" />Request Service <ArrowRight className="ml-1 inline h-4 w-4" />
                   </button>
                 </div>
-                <a href="https://www.google.com/maps/search/?api=1&query=Cody%27s%20Plumbing%20LLC%20Kingman%20AZ&query_place_id=ChIJ5d0Ue7fahigR6l0OjCTSXi8" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-amber-400/60 bg-amber-400/10 px-5 py-3 text-sm font-bold text-amber-300 transition-colors hover:bg-amber-400 hover:text-slate-950 sm:w-auto">
+                <a href={COMPANY.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-amber-400/60 bg-amber-400/10 px-5 py-3 text-sm font-bold text-amber-300 transition-colors hover:bg-amber-400 hover:text-slate-950 sm:w-auto">
                   <Star className="h-5 w-5 fill-current" aria-hidden="true" /> 5-star Google rating · 7 reviews <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <div className="mt-5 flex flex-wrap gap-3 text-xs font-bold text-slate-300 md:mt-7 md:gap-4">
@@ -115,6 +136,38 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="reviews" aria-labelledby="reviews-heading" className="scroll-mt-36 border-y border-slate-800 bg-slate-900/70">
+          <div className="container mx-auto px-5 py-10 sm:px-6">
+            <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-widest text-cyan-400">Customer reviews</p>
+                <h2 id="reviews-heading" className="mt-2 text-3xl font-black font-heading">What local customers say</h2>
+                <p className="mt-2 max-w-xl text-sm text-slate-300">Read what customers have shared about Cody’s Plumbing over the years, directly on Facebook and Google.</p>
+              </div>
+              <div className="rounded-xl border border-cyan-500/30 bg-slate-950 px-5 py-4">
+                <p className="text-xs font-bold text-cyan-300">Facebook recommendations</p>
+                <p className="mt-1 text-2xl font-black text-white">94% recommend <span className="text-sm font-semibold text-slate-300">· 14 reviews</span></p>
+                <p className="mt-1 text-xs text-slate-400">As shown on Facebook Dec. 24, 2026.</p>
+              </div>
+            </div>
+            <p className="mb-3 text-xs text-slate-400">Selected historical Facebook recommendations (summarized; not direct quotations).</p>
+            <div className="grid gap-4 md:grid-cols-3">
+              {facebookRecommendations.map((review) => (
+                <article key={review.href} className="flex flex-col rounded-xl border border-slate-800 bg-slate-950 p-5">
+                  <p className="text-xs font-semibold text-cyan-400">Facebook · {review.date}</p>
+                  <h3 className="mt-2 text-lg font-black font-heading">{review.topic}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-300">{review.summary}</p>
+                  <a href={review.href} target="_blank" rel="noopener noreferrer" className="mt-4 w-fit text-sm font-semibold text-cyan-300 hover:underline">Read original recommendation <ArrowRight className="ml-1 inline h-4 w-4" aria-hidden="true" /></a>
+                </article>
+              ))}
+            </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href={COMPANY.facebookReviewsUrl} target="_blank" rel="noopener noreferrer" className="rounded-lg bg-cyan-500 px-4 py-3 text-sm font-black text-slate-950 hover:bg-cyan-400">View all Facebook reviews <ArrowRight className="ml-1 inline h-4 w-4" aria-hidden="true" /></a>
+              <a href={COMPANY.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-slate-600 px-4 py-3 text-sm font-bold text-slate-100 hover:border-cyan-400">Read Google reviews</a>
+            </div>
+          </div>
+        </section>
+
         <section id="service-areas" className="container mx-auto px-5 py-8 sm:px-6">
           <h2 className="text-2xl font-black font-heading">Local plumbing across Mohave County</h2>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-300">Based in Kingman, Cody's Plumbing serves residential and commercial customers in Lake Havasu City, Bullhead City, Fort Mohave, Golden Valley and surrounding communities. Call to confirm availability at your property.</p>
@@ -155,6 +208,8 @@ export default function Home() {
       <footer className="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
         © {new Date().getFullYear()} Cody's Plumbing, LLC · {COMPANY.address} · AZ ROC #{COMPANY.rocPrimary}
         <a href="https://search.google.com/local/writereview?placeid=ChIJ5d0Ue7fahigR6l0OjCTSXi8" target="_blank" rel="noopener noreferrer" className="mx-auto mt-2 block w-fit rounded px-2 py-1 font-semibold text-cyan-300 hover:underline">Leave a Google Review</a>
+        <a href={COMPANY.facebookUrl} target="_blank" rel="noopener noreferrer" className="mx-auto mt-2 block w-fit rounded px-2 py-1 font-semibold text-cyan-300 hover:underline">Find us on Facebook</a>
+        <a href="#reviews" className="mx-auto mt-2 block w-fit rounded px-2 py-1 font-semibold text-cyan-300 hover:underline">Customer reviews</a>
         <a href="/admin" className="mx-auto mt-2 block w-fit rounded px-2 py-1 font-semibold text-slate-400 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-cyan-400">
           Dispatch sign-in
         </a>

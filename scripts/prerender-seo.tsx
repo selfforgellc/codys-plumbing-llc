@@ -15,6 +15,7 @@ const areas = SERVICE_CITIES.map(({ name }) => ({ "@type": "City", name: `${name
 const business = {
   "@context": "https://schema.org", "@type": "Plumber", "@id": `${origin}/#business`,
   name: COMPANY.name, url: `${origin}/`, telephone: "+1-928-303-3589",
+  sameAs: [COMPANY.facebookUrl, COMPANY.googleMapsUrl],
   image: `${origin}${COMPANY.images.hero}`, logo: `${origin}${COMPANY.logoUrl}`,
   address: { "@type": "PostalAddress", addressLocality: "Kingman", addressRegion: "AZ", addressCountry: "US" },
   areaServed: [...areas, { "@type": "AdministrativeArea", name: "Mohave County, Arizona" }],
@@ -110,7 +111,7 @@ const callTracking = `document.addEventListener("click", (event) => {
 `;
 
 function Page({ title, description, pathname, image, schema, children }: { title: string; description: string; pathname: string; image: string; schema: unknown; children: React.ReactNode }) {
-  return <html lang="en"><head><meta charSet="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={origin + pathname}/><meta property="og:type" content="website"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={origin + pathname}/><meta property="og:image" content={origin + image}/><link rel="icon" href="/favicon.ico"/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:json(schema)}}/><style dangerouslySetInnerHTML={{__html:css}}/></head><body><div className="ribbon">Emergency Plumbing · <a href={`tel:${COMPANY.phoneRaw}`}>{COMPANY.phone}</a></div><header><div className="wrap"><a href="/"><img src={COMPANY.logoUrl} alt={COMPANY.name}/></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/#services">Services</a><a href="/service-area.html">Service area</a></nav></div></header><main className="wrap">{children}</main><footer><div className="wrap">{COMPANY.name} · {COMPANY.address} · AZ ROC #{COMPANY.rocPrimary} · <a href={`tel:${COMPANY.phoneRaw}`}>{COMPANY.phone}</a></div></footer><div className="mobile-contact" aria-label="Quick contact"><a className="button call" href={`tel:${COMPANY.phoneRaw}`}>Call Cody</a><a className="button" href={pathname.startsWith("/services/") ? `/?service=${pathname.split("/").pop()?.replace(".html", "")}` : "/?book=1"}>Request service</a></div><script dangerouslySetInnerHTML={{__html:callTracking}}/></body></html>;
+  return <html lang="en"><head><meta charSet="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={origin + pathname}/><meta property="og:type" content="website"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={origin + pathname}/><meta property="og:image" content={origin + image}/><link rel="icon" href="/favicon.ico"/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:json(schema)}}/><style dangerouslySetInnerHTML={{__html:css}}/></head><body><div className="ribbon">Emergency Plumbing · <a href={`tel:${COMPANY.phoneRaw}`}>{COMPANY.phone}</a></div><header><div className="wrap"><a href="/"><img src={COMPANY.logoUrl} alt={COMPANY.name}/></a><nav aria-label="Main navigation"><a href="/">Home</a><a href="/#services">Services</a><a href="/service-area.html">Service area</a><a href="/#reviews">Reviews</a></nav></div></header><main className="wrap">{children}</main><footer><div className="wrap">{COMPANY.name} · {COMPANY.address} · AZ ROC #{COMPANY.rocPrimary} · <a href={`tel:${COMPANY.phoneRaw}`}>{COMPANY.phone}</a></div></footer><div className="mobile-contact" aria-label="Quick contact"><a className="button call" href={`tel:${COMPANY.phoneRaw}`}>Call Cody</a><a className="button" href={pathname.startsWith("/services/") ? `/?service=${pathname.split("/").pop()?.replace(".html", "")}` : "/?book=1"}>Request service</a></div><script dangerouslySetInnerHTML={{__html:callTracking}}/></body></html>;
 }
 
 function ServiceLinks({ exclude }: { exclude?: string }) {
@@ -150,7 +151,7 @@ const urls = ["/", ...SERVICES.map((s) => pathFor(s.id)), "/service-area.html"];
 // Record the date of the substantive content update, independent of build time.
 const updatedPaths = new Set(["/service-area.html", ...Object.keys(customerQuestions).map(pathFor)]);
 const sitemapEntries = urls.map((url) => {
-  const lastmod = updatedPaths.has(url) ? "<lastmod>2026-12-16</lastmod>" : "";
+  const lastmod = url === "/" ? "<lastmod>2026-12-24</lastmod>" : updatedPaths.has(url) ? "<lastmod>2026-12-16</lastmod>" : "";
   return `<url><loc>${esc(origin + url)}</loc>${lastmod}</url>`;
 });
 
